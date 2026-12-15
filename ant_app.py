@@ -43,7 +43,20 @@ def main(page):
             y = random.randint(50, 450)
             nodes.append((x, y))
         draw_graph()
+        distances = compute_distance()
+        print(f"Distance entre 0 et 1: {distances[0][1]}")
         return nodes
+
+    def compute_distance():
+            n=len(nodes)
+            dist=[[0 for i in range(n)] for i in range(n)]
+            for i in range(n):
+                for j in range(n):
+                    if i==j:
+                        dist[i][j]=0
+                    else : 
+                        dist[i][j]=(nodes[i][0]-nodes[j][0])**2+(nodes[i][1]-nodes[j][1])**2
+            return dist
 
     def draw_graph():
         shapes=[]
@@ -68,8 +81,5 @@ def main(page):
 
     page.add(ft.Column([titre,ft.Row([noeud_field,fourmis_field,itérations_field]),gen_nodes,ft.Divider(),ready,graph]))
     generates_nodes()
-
-    def compute_distance():
-        
 
 ft.run(main)
