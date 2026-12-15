@@ -4,6 +4,19 @@ ft = importlib.import_module("flet")
 import random 
 import math
 nodes=[] 
+class AntColony:
+    def __init__(self, distances, n_ants, n_best, n_iterations, decay, alpha=1, beta=2):
+        
+        self.distances=distances
+        self.nb_fourmis=n_ants
+        self.nb_iterations=n_iterations
+        self.nb_best=n_best
+        self.decay=decay
+        self.alpha=alpha
+        self.beta=beta
+
+
+
 
 def main(page):
     page.theme_mode = ft.ThemeMode.LIGHT
