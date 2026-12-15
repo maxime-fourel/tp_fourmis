@@ -1,24 +1,75 @@
 import importlib
 
 ft = importlib.import_module("flet")
+import random 
+import math
+nodes=[] 
 
 def main(page):
     page.theme_mode = ft.ThemeMode.LIGHT
-    titre=ft.Text("Algorithm Vizualisation", color="BLUE", size=24, weight="bold")
+    titre=ft.Text("Algorithm Vizualisation", color="blue", size=24, weight="bold")
     page.padding = 20
     #test_bouton=ft.Button("Click me", on_click=lambda e: print("Button clicked!"))
     
 
-    noeud=ft.TextField(label='Nombre de noeud', value='20',width=100)
-    fourmis=ft.TextField(label='Nombre de fourmis', value='15',width=100)
-    itérations=ft.TextField(label='Nombre d\'itérations', value='100',width=100)
+    noeud_field=ft.TextField(label='Nombre de noeud', value='20',width=100)
+    fourmis_field=ft.TextField(label='Nombre de fourmis', value='15',width=100)
+    itérations_field=ft.TextField(label='Nombre d\'itérations', value='100',width=100)
     #page.add(ft.Row([noeud, fourmis, itérations]))
 
-    graph=ft.Container(width=400, height=400, bgcolor="blue", border=ft.Border.all(2, "blue"))
+    graph=ft.Container(width=400, height=400, bgcolor="white", border=ft.Border.all(2, "blue"))
     #page.add(graph)
+
+
 
     ready=ft.Text("Ready to start", color="green", size=16, weight="bold")
     #page.add(ready)
-    page.add(ft.Column([titre,ft.Row([noeud, fourmis, itérations]),ft.Divider(),ready, graph]))
+
+
+
+
+
+    def generates_nodes():
+        global nodes
+        try: 
+            num_nodes = int(noeud_field.value)
+        except:
+            num_nodes = 20
+
+        print(num_nodes)
+        nodes=[]
+        for i in range(num_nodes):
+            x = random.randint(50,550)
+            y = random.randint(50, 450)
+            nodes.append((x, y))
+        draw_graph()
+        return nodes
+
+    def draw_graph():
+        shapes=[]
+        for noeud in nodes:
+            x=noeud[0]
+            y=noeud[1]
+            point=ft.Container(width=20, height=20,bgcolor="green",
+        border_radius=10,
+        left=x-10, top=y-10,
+        content=ft.Text(str(noeud), size=10, color="white"),
+        alignment=ft.alignment.Alignment(0, 0)
+    )
+            shapes.append(point)
+        graph.content=ft.Stack(controls=shapes, width=600, height=500)
+        page.update()
+        return shapes
+
+    gen_nodes=ft.Button(
+        "Generate Graph",
+        on_click=lambda e: generates_nodes()
+    )
+
+    page.add(ft.Column([titre,ft.Row([noeud_field,fourmis_field,itérations_field]),gen_nodes,ft.Divider(),ready,graph]))
+    generates_nodes()
+
+    def compute_distance():
+        
+
 ft.run(main)
-    
