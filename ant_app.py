@@ -3,8 +3,12 @@ import importlib
 ft = importlib.import_module("flet")
 import random 
 import math
-from operator import itemgetter 
-nodes=[] 
+from operator import itemgetter #pour ordonner la liste selon la distance
+import threading
+import time
+
+
+
 class AntColony:
     def __init__(self, distances, nodes_field,n_ants, n_best, n_iterations, decay, alpha=1, beta=2):
         
@@ -83,7 +87,7 @@ class AntColony:
         self.evaporate_pheromones
 
         if stop_event:
-            return print(f'Le meilleur chemin est :{self.best_path}, la meilleur distance est {self.best_dist})
+            return self.best_path,self.best_dist
 
 
 
@@ -96,6 +100,27 @@ class AntColony:
 
 
 def main(page):
+    nodes=[] 
+    distances = []
+    pheromones = []
+    best_path = []
+    iteration = 0
+    running = False
+    stop_event = threading.Event()
+
+    best_field = ft.TextField(label="Best ants", value="3", width=150)
+    decay_field = ft.TextField(label="Evaporation", value="0.95", width=150)
+    alpha_field = ft.TextField(label="Alpha", value="1", width=150)
+    beta_field = ft.TextField(label="Beta", value="2", width=150)
+
+    status_text=ft.Text(str(running))
+    iteration_text =ft.Text(f"Iteration: {iteration}")
+    moy=[x for sous_liste in pheromones for x in sous_liste]/len([x for sous_liste in pheromones for x in sous_liste])
+
+    pheromone_text = ft.Text(f"Pheromones moyen: {moy}")
+    path_text = ft.Text("Best path: ", size=14)
+
+    
     page.theme_mode = ft.ThemeMode.LIGHT
     titre=ft.Text("Algorithm Vizualisation", color="blue", size=24, weight="bold")
     page.padding = 20
