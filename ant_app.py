@@ -5,16 +5,52 @@ import random
 import math
 nodes=[] 
 class AntColony:
-    def __init__(self, distances, n_ants, n_best, n_iterations, decay, alpha=1, beta=2):
+    def __init__(self, distances, nodes_field,n_ants, n_best, n_iterations, decay, alpha=1, beta=2):
         
         self.distances=distances
+        self.nodes_field=nodes_field
         self.nb_fourmis=n_ants
         self.nb_iterations=n_iterations
         self.nb_best=n_best
         self.decay=decay
         self.alpha=alpha
         self.beta=beta
+        self.best_path=None
+        self.best_dist=float('inf')
 
+    def compute_path_distance(path,self):
+        S=0
+        for i in range(len(path)-1):
+            S+=self.distances[i][i+1]
+        S+=self.distances[0][-1]
+        return S
+
+    def generate_all_pants(self):
+        all=[]
+        for i in range(self.nb_fourmis):
+            i0=random(0,len(self.distances)-1)
+            path=[i0]
+            while len(path)<=self.nodes_field:
+                p=[]
+                for i in range(self.nodes_field):
+                    if i in path:
+                        p[i]=0
+                    else : 
+                        p[i]=
+                    
+        return all
+
+    def compute_move_probabilities(self, path):
+        actual=path[-1]
+        prob=[]
+        s=0
+        for i in range(len(path)):
+            if i in path:
+                prob[i]=0
+            else : 
+                prob[i]=(self.pheromone[actual][i]**self.alpha)/(self.distance[actual][i]**self.beta)
+                s+=prob[i]
+        return prob/s
 
 
 
